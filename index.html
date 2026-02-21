@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover">
+    <meta name="description" content="Chest Animation Demo" />
+    <meta name="theme-color" content="#fbf1c7" />
+    <title>Chest Animation Demo</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Code&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --background: #fbf1c7;
+            --background-secondary: #e4d8b1;
+            --color: #3c3836;
+            --color-variant: #282828;
+            --color-secondary: #665c54;
+            --border-color: #d5c4a1;
+            --text-base: 16px;
+            --text-md: 14px;
+            --text-sm: 12px;
+        }
+
+        html {
+            box-sizing: border-box;
+            line-height: 1.6;
+            letter-spacing: 0.06em;
+            scroll-behavior: smooth;
+            background: var(--background);
+        }
+
+        *,
+        *:before,
+        *:after {
+            box-sizing: inherit;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            padding: 0;
+            font-family: 'Google Sans Code', Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+            font-size: var(--text-base);
+            line-height: 1.54;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            -webkit-overflow-scrolling: touch;
+            -webkit-text-size-adjust: 100%;
+
+            display: flex;
+            height: 100vh;
+            height: 100dvh;
+            min-height: 100vh;
+            min-height: 100dvh;
+            flex-direction: column;
+            overflow: hidden;
+
+            background-color: transparent;
+            color: var(--color);
+        }
+
+        body.content-visible {
+            overflow: auto;
+            height: auto;
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+
+        #main-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #particle-image {
+            background-color: transparent;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            z-index: 1;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
+        }
+
+        #particle-image.fade-in {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .particle-image-canvas-el {
+            width: 100% !important;
+            height: 100% !important;
+            touch-action: none;
+        }
+
+        #main-content {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s ease-in-out, visibility 0.6s ease-in-out;
+            position: relative;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            padding: 20px;
+        }
+
+        .demo-content {
+            text-align: center;
+            max-width: 600px;
+        }
+
+        .demo-content h1 {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            margin-bottom: 1rem;
+            color: var(--color-variant);
+        }
+
+        .demo-content p {
+            font-size: var(--text-base);
+            color: var(--color-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .demo-badge {
+            display: inline-block;
+            background: var(--color-variant);
+            color: var(--background);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: var(--text-sm);
+            font-weight: 500;
+        }
+
+        /* Hint overlay */
+        .hint-overlay {
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 20%;
+            font-size: var(--text-md);
+            font-weight: 400;
+            color: var(--color);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
+            z-index: 100;
+            pointer-events: none;
+            text-align: center;
+        }
+
+        .hint-overlay.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body>
+    <div id="main-wrapper">
+        <div id="particle-image" data-params-src="/particle-params.json"></div>
+
+        <div id="main-content">
+            <div class="demo-content">
+                <h1>Chest Animation Demo</h1>
+                <p>This is a standalone demo of the chest particle animation.</p>
+                <span class="demo-badge">Animation Complete!</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="particle-image-responsive.js"></script>
+    <script src="content-loader.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
